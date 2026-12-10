@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jimmy Borges | DJ • Diretor de Fotografia • Roteirista</title>
-  
+
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
+
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  
+
   <!-- Google Fonts: Inter -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
@@ -112,7 +112,7 @@
 
   <!-- Main Digital Business Card -->
   <main id="business-card" class="relative z-10 w-full max-w-[420px] bg-[#16161a]/95 backdrop-blur-xl border border-white/[0.08] rounded-3xl p-6 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.75)] transition-all duration-300">
-    
+
     <!-- Top Controls: NFC Badge & Admin-Only Edit Gear -->
     <div class="flex items-center justify-between mb-4">
       <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-400">
@@ -120,55 +120,57 @@
         <span>NFC Card</span>
       </div>
 
-      <button 
+      <button
         id="toggle-edit-btn"
+        type="button"
         onclick="toggleEditModal(true)"
         title="Modo Edição"
         aria-label="Abrir Modo Edição"
-        class="hidden w-9 h-9 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.06] text-zinc-400 hover:text-white items-center justify-center transition-all duration-200 focus:outline-none">
+        class="hidden w-9 h-9 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.06] text-zinc-400 hover:text-white items-center justify-center transition-all duration-200 focus:outline-none cursor-pointer">
         <i class="fa-solid fa-gear text-sm"></i>
       </button>
     </div>
 
     <!-- Profile Avatar Section -->
     <div class="flex flex-col items-center text-center">
-      <div class="relative group w-28 h-28 sm:w-32 sm:h-32 mb-4">
-        <img 
-          id="display-avatar" 
-          src="https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=400&q=80" 
+      <div id="avatar-wrapper" class="relative group w-28 h-28 sm:w-32 sm:h-32 mb-4">
+        <img
+          id="display-avatar"
+          src="https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=400&q=80"
           onerror="this.src='https://placehold.co/300x300/16161a/f59e0b?text=JB'"
-          alt="Jimmy Borges" 
+          alt="Jimmy Borges"
           class="w-full h-full rounded-full object-cover border-[3px] accent-border accent-shadow transition-all duration-300"
         />
-        <!-- Quick Photo Upload Overlay (Admin-Only) -->
-        <label 
+        <!-- Quick Photo Upload Overlay (Admin-Only, Real-Time Preview) -->
+        <label
           id="quick-photo-label"
-          for="quick-photo-input" 
-          title="Alterar foto de perfil"
-          class="hidden absolute inset-0 rounded-full bg-black/60 opacity-0 group-hover:opacity-100 flex-col items-center justify-center cursor-pointer transition-opacity duration-200">
+          for="quick-photo-input"
+          title="Trocar foto em tempo real"
+          class="hidden absolute inset-0 rounded-full bg-black/70 opacity-0 group-hover:opacity-100 flex-col items-center justify-center cursor-pointer transition-opacity duration-200">
           <i class="fa-solid fa-camera text-white text-lg mb-1"></i>
           <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-200">Trocar Foto</span>
         </label>
         <input id="quick-photo-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
       </div>
 
-      <!-- Name & Subtitle -->
-      <h1 id="display-name" class="text-2xl font-bold tracking-tight text-zinc-100 mb-1">
+      <!-- Name & Logo-After-Name Role String -->
+      <h1 id="display-name" class="text-2xl font-bold tracking-tight text-zinc-100 mb-1.5">
         Jimmy Borges
       </h1>
-      <p id="display-subtitle" class="text-sm font-semibold accent-text mb-3 tracking-wide">
-        DJ • Diretor de Fotografia • Roteirista
+      <p id="display-subtitle" class="text-xs sm:text-[13px] font-semibold accent-text mb-3 leading-relaxed">
+        DJ | Diretor d Fotografia | Produtor de Documentário | 4/8Jornalismo | 📝 Roteiro | Drones &amp; Mapping
       </p>
 
       <!-- Bio -->
       <p id="display-bio" class="text-xs sm:text-[13px] text-zinc-400 leading-relaxed mb-6 px-1">
-        Eventos &amp; Pista (DJ Jimmy) | Produção Audiovisual, Drones &amp; Mapping (lightmotion99) | Jornalismo &amp; Documentários
+        💡Ceo:@lightmotion99 | 🎙️Canal @jimmybfr | Eventos &amp; Pista (DJ Jimmy) | Produção Audiovisual, Drones &amp; Mapping
       </p>
     </div>
 
     <!-- Primary CTA: Save Contact (.vcf) -->
-    <button 
-      onclick="downloadVCard()" 
+    <button
+      type="button"
+      onclick="downloadVCard()"
       class="btn-primary-dynamic w-full py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-[15px] flex items-center justify-center gap-2.5 mb-5 cursor-pointer shadow-lg">
       <i class="fa-solid fa-address-book text-base"></i>
       <span>Salvar na Agenda</span>
@@ -212,26 +214,26 @@
         <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-zinc-300 transition-colors ml-2"></i>
       </a>
 
-      <!-- Link 4: lightmotion99 -->
+      <!-- Link 4: 💡Ceo:@lightmotion99 -->
       <a id="link-audiovisual" href="https://instagram.com/lightmotion99" target="_blank" rel="noopener noreferrer"
          class="group flex items-center justify-between p-3.5 sm:px-4 bg-[#222228] hover:bg-[#2e2e36] border border-white/[0.07] rounded-2xl transition-all duration-200 hover:translate-x-1">
         <div class="flex items-center gap-3.5 min-w-0">
           <div class="w-9 h-9 rounded-xl bg-white/[0.04] flex items-center justify-center shrink-0">
             <i class="fa-solid fa-video text-base accent-text"></i>
           </div>
-          <span class="text-sm font-medium text-zinc-100 truncate">lightmotion99 • Audiovisual &amp; Drone</span>
+          <span class="text-sm font-medium text-zinc-100 truncate">💡Ceo:@lightmotion99 • Audiovisual &amp; Drone</span>
         </div>
         <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-zinc-300 transition-colors ml-2"></i>
       </a>
 
-      <!-- Link 5: YouTube jimmybfr -->
+      <!-- Link 5: 🎙️Canal @jimmybfr -->
       <a id="link-youtube" href="https://youtube.com/@jimmybfr" target="_blank" rel="noopener noreferrer"
          class="group flex items-center justify-between p-3.5 sm:px-4 bg-[#222228] hover:bg-[#2e2e36] border border-white/[0.07] rounded-2xl transition-all duration-200 hover:translate-x-1">
         <div class="flex items-center gap-3.5 min-w-0">
           <div class="w-9 h-9 rounded-xl bg-white/[0.04] flex items-center justify-center shrink-0">
             <i class="fa-brands fa-youtube text-base accent-text"></i>
           </div>
-          <span class="text-sm font-medium text-zinc-100 truncate">Canal jimmybfr • História &amp; Docs</span>
+          <span class="text-sm font-medium text-zinc-100 truncate">🎙️Canal @jimmybfr • História &amp; Docs</span>
         </div>
         <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-zinc-300 transition-colors ml-2"></i>
       </a>
@@ -251,7 +253,7 @@
 
     <!-- Footer Social Icons -->
     <div class="flex items-center justify-center gap-4 mt-7 pt-6 border-t border-white/[0.08]">
-      <a id="social-instagram" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+      <a id="social-instagram" href="https://instagram.com/lightmotion99" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
          class="social-btn-dynamic w-11 h-11 rounded-full bg-[#222228] border border-white/[0.07] text-zinc-200 flex items-center justify-center text-lg transition-all duration-200">
         <i class="fa-brands fa-instagram"></i>
       </a>
@@ -278,29 +280,29 @@
   <!-- Edit Mode Modal / Drawer -->
   <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div class="bg-[#16161a] border border-white/15 rounded-3xl w-full max-w-lg max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      
+
       <!-- Modal Header -->
       <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#1c1c21]">
         <div class="flex items-center gap-2.5">
           <i class="fa-solid fa-sliders accent-text"></i>
           <h2 class="text-base font-bold text-zinc-100">Editar Cartão Digital NFC</h2>
         </div>
-        <button onclick="toggleEditModal(false)" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition-colors">
+        <button type="button" onclick="toggleEditModal(false)" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
       <!-- Modal Scrollable Body -->
       <div class="p-6 overflow-y-auto space-y-5 text-sm">
-        
-        <!-- Photo & Accent Color Row -->
+
+        <!-- Real-Time Photo & Accent Color Row -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#222228]/60 p-4 rounded-2xl border border-white/[0.06]">
           <div>
-            <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Foto de Perfil</label>
+            <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Foto (Tempo Real)</label>
             <label class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-[#2a2a32] hover:bg-[#34343e] border border-white/10 text-zinc-200 cursor-pointer transition-colors text-xs font-medium">
-              <i class="fa-solid fa-upload accent-text"></i>
-              <span>Carregar Imagem</span>
-              <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+              <i class="fa-solid fa-camera accent-text"></i>
+              <span>Trocar Foto Agora</span>
+              <input id="modal-photo-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
             </label>
           </div>
 
@@ -309,33 +311,41 @@
             <div class="flex items-center gap-2">
               <input id="input-accent" type="color" value="#f59e0b" oninput="updateLiveCard()" class="w-10 h-9 rounded-lg bg-transparent border-0 cursor-pointer" />
               <div class="flex gap-1.5">
-                <button type="button" onclick="setPresetColor('#f59e0b')" class="w-6 h-6 rounded-full bg-[#f59e0b] border border-white/20" title="Âmbar / Dourado"></button>
-                <button type="button" onclick="setPresetColor('#06b6d4')" class="w-6 h-6 rounded-full bg-[#06b6d4] border border-white/20" title="Ciano"></button>
-                <button type="button" onclick="setPresetColor('#10b981')" class="w-6 h-6 rounded-full bg-[#10b981] border border-white/20" title="Esmeralda"></button>
-                <button type="button" onclick="setPresetColor('#f43f5e')" class="w-6 h-6 rounded-full bg-[#f43f5e] border border-white/20" title="Rubi"></button>
+                <button type="button" onclick="setPresetColor('#f59e0b')" class="w-6 h-6 rounded-full bg-[#f59e0b] border border-white/20 cursor-pointer" title="Âmbar / Dourado"></button>
+                <button type="button" onclick="setPresetColor('#06b6d4')" class="w-6 h-6 rounded-full bg-[#06b6d4] border border-white/20 cursor-pointer" title="Ciano"></button>
+                <button type="button" onclick="setPresetColor('#10b981')" class="w-6 h-6 rounded-full bg-[#10b981] border border-white/20 cursor-pointer" title="Esmeralda"></button>
+                <button type="button" onclick="setPresetColor('#f43f5e')" class="w-6 h-6 rounded-full bg-[#f43f5e] border border-white/20 cursor-pointer" title="Rubi"></button>
               </div>
             </div>
           </div>
         </div>
 
+        <!-- Optional Direct Image URL for Real-Time Photo -->
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1">URL da Foto (opcional, atualiza na hora)</label>
+          <input id="input-avatar-url" type="url" value="https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=400&q=80"
+                 oninput="updateAvatarFromUrl()" placeholder="https://..."
+                 class="w-full px-3.5 py-2 rounded-xl bg-[#222228] border border-white/10 text-zinc-100 text-xs focus:outline-none focus:border-amber-500" />
+        </div>
+
         <!-- Basic Info -->
         <div class="space-y-3">
           <div>
-            <label class="block text-xs font-medium text-zinc-400 mb-1">Nome Completo</label>
+            <label class="block text-xs font-medium text-zinc-400 mb-1">Nome da Página / Perfil</label>
             <input id="input-name" type="text" value="Jimmy Borges" oninput="updateLiveCard()"
                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#222228] border border-white/10 text-zinc-100 focus:outline-none focus:border-amber-500" />
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-zinc-400 mb-1">Subtítulo / Especialidades</label>
-            <input id="input-subtitle" type="text" value="DJ • Diretor de Fotografia • Roteirista" oninput="updateLiveCard()"
+            <label class="block text-xs font-medium text-zinc-400 mb-1">Texto Logo Após o Nome</label>
+            <input id="input-subtitle" type="text" value="DJ | Diretor d Fotografia | Produtor de Documentário | 4/8Jornalismo | 📝 Roteiro | Drones &amp; Mapping" oninput="updateLiveCard()"
                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#222228] border border-white/10 text-zinc-100 focus:outline-none focus:border-amber-500" />
           </div>
 
           <div>
             <label class="block text-xs font-medium text-zinc-400 mb-1">Bio Resumida</label>
             <textarea id="input-bio" rows="2" oninput="updateLiveCard()"
-                      class="w-full px-3.5 py-2.5 rounded-xl bg-[#222228] border border-white/10 text-zinc-100 focus:outline-none focus:border-amber-500 resize-none">Eventos &amp; Pista (DJ Jimmy) | Produção Audiovisual, Drones &amp; Mapping (lightmotion99) | Jornalismo &amp; Documentários</textarea>
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-[#222228] border border-white/10 text-zinc-100 focus:outline-none focus:border-amber-500 resize-none">💡Ceo:@lightmotion99 | 🎙️Canal @jimmybfr | Eventos &amp; Pista (DJ Jimmy) | Produção Audiovisual, Drones &amp; Mapping</textarea>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -360,8 +370,8 @@
 
         <!-- Action Links URLs -->
         <div class="space-y-3 pt-2 border-t border-white/10">
-          <p class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Links de DJ, Música &amp; Redes</p>
-          
+          <p class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Links de DJ, Música, CEO &amp; Redes</p>
+
           <div>
             <label class="block text-xs font-medium text-zinc-400 mb-1">URL Canal de Música DJ Jimmy (YouTube)</label>
             <input id="input-url-dj" type="url" value="https://www.youtube.com/@djjimmyable" oninput="updateLiveCard()"
@@ -375,13 +385,13 @@
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-zinc-400 mb-1">URL lightmotion99 • Audiovisual &amp; Drone</label>
+            <label class="block text-xs font-medium text-zinc-400 mb-1">URL 💡Ceo:@lightmotion99 • Audiovisual &amp; Drone</label>
             <input id="input-url-audiovisual" type="url" value="https://instagram.com/lightmotion99" oninput="updateLiveCard()"
                    class="w-full px-3.5 py-2 rounded-xl bg-[#222228] border border-white/10 text-zinc-100 text-xs focus:outline-none focus:border-amber-500" />
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-zinc-400 mb-1">URL Canal jimmybfr • História &amp; Docs</label>
+            <label class="block text-xs font-medium text-zinc-400 mb-1">URL 🎙️Canal @jimmybfr • História &amp; Docs</label>
             <input id="input-url-youtube" type="url" value="https://youtube.com/@jimmybfr" oninput="updateLiveCard()"
                    class="w-full px-3.5 py-2 rounded-xl bg-[#222228] border border-white/10 text-zinc-100 text-xs focus:outline-none focus:border-amber-500" />
           </div>
@@ -389,7 +399,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-medium text-zinc-400 mb-1">Instagram Principal</label>
-              <input id="input-social-ig" type="url" value="https://instagram.com" oninput="updateLiveCard()"
+              <input id="input-social-ig" type="url" value="https://instagram.com/lightmotion99" oninput="updateLiveCard()"
                      class="w-full px-3.5 py-2 rounded-xl bg-[#222228] border border-white/10 text-zinc-100 text-xs focus:outline-none focus:border-amber-500" />
             </div>
             <div>
@@ -404,15 +414,17 @@
 
       <!-- Modal Footer: Export HTML & Done -->
       <div class="px-6 py-4 border-t border-white/10 bg-[#1c1c21] flex flex-col sm:flex-row items-center justify-between gap-3">
-        <button 
-          onclick="exportStandaloneHTML()" 
+        <button
+          type="button"
+          onclick="exportStandaloneHTML()"
           class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-zinc-100 font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer">
           <i class="fa-solid fa-file-export accent-text"></i>
           <span>Baixar index.html Pronto</span>
         </button>
 
-        <button 
-          onclick="toggleEditModal(false)" 
+        <button
+          type="button"
+          onclick="toggleEditModal(false)"
           class="btn-primary-dynamic w-full sm:w-auto px-6 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
           Concluir Visualização
         </button>
@@ -421,10 +433,31 @@
   </div>
 
   <script>
-    // Ativa controles de edição apenas quando a URL contém ?editar=1
-    (function enableAdminModeIfAuthorized() {
+    const cardState = {
+      name: "Jimmy Borges",
+      subtitle: "DJ | Diretor d Fotografia | Produtor de Documentário | 4/8Jornalismo | 📝 Roteiro | Drones & Mapping",
+      bio: "💡Ceo:@lightmotion99 | 🎙️Canal @jimmybfr | Eventos & Pista (DJ Jimmy) | Produção Audiovisual, Drones & Mapping",
+      phone: "+5521999999999",
+      email: "contato@jimmyborges.com.br",
+      location: "Rio de Janeiro • RJ",
+      accent: "#f59e0b",
+      avatarSrc: "https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=400&q=80",
+      urlDj: "https://www.youtube.com/@djjimmyable",
+      urlSoundcloud: "https://soundcloud.com",
+      urlAudiovisual: "https://instagram.com/lightmotion99",
+      urlYoutube: "https://youtube.com/@jimmybfr",
+      socialIg: "https://instagram.com/lightmotion99",
+      socialLi: "https://linkedin.com"
+    };
+
+    // Verifica se a URL contém ?editar=1, ?modo=editar ou #editar
+    function isEditorAuthorized() {
       const params = new URLSearchParams(window.location.search);
-      if (params.get("editar") === "1") {
+      return params.get("editar") === "1" || params.get("modo") === "editar" || window.location.hash === "#editar";
+    }
+
+    (function enableAdminModeIfAuthorized() {
+      if (isEditorAuthorized()) {
         const editBtn = document.getElementById("toggle-edit-btn");
         const photoLabel = document.getElementById("quick-photo-label");
         if (editBtn) {
@@ -437,23 +470,6 @@
         }
       }
     })();
-
-    const cardState = {
-      name: "Jimmy Borges",
-      subtitle: "DJ • Diretor de Fotografia • Roteirista",
-      bio: "Eventos & Pista (DJ Jimmy) | Produção Audiovisual, Drones & Mapping (lightmotion99) | Jornalismo & Documentários",
-      phone: "+5521999999999",
-      email: "contato@jimmyborges.com.br",
-      location: "Rio de Janeiro • RJ",
-      accent: "#f59e0b",
-      avatarSrc: "https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=400&q=80",
-      urlDj: "https://www.youtube.com/@djjimmyable",
-      urlSoundcloud: "https://soundcloud.com",
-      urlAudiovisual: "https://instagram.com/lightmotion99",
-      urlYoutube: "https://youtube.com/@jimmybfr",
-      socialIg: "https://instagram.com",
-      socialLi: "https://linkedin.com"
-    };
 
     let toastTimeout;
     function showToast(message, iconClass = "fa-circle-check") {
@@ -475,6 +491,7 @@
     }
 
     function toggleEditModal(show) {
+      if (show && !isEditorAuthorized()) return;
       const modal = document.getElementById("edit-modal");
       if (show) {
         modal.classList.remove("hidden");
@@ -496,6 +513,18 @@
     function setPresetColor(hex) {
       document.getElementById("input-accent").value = hex;
       updateLiveCard();
+    }
+
+    function updateAvatarFromUrl() {
+      const urlInput = document.getElementById("input-avatar-url");
+      if (!urlInput) return;
+      const newUrl = urlInput.value.trim();
+      if (newUrl) {
+        cardState.avatarSrc = newUrl;
+        const avatarEl = document.getElementById("display-avatar");
+        avatarEl.setAttribute("src", newUrl);
+        avatarEl.src = newUrl;
+      }
     }
 
     function updateLiveCard() {
@@ -537,7 +566,8 @@
     }
 
     function handlePhotoUpload(event) {
-      const file = event.target.files[0];
+      if (!isEditorAuthorized()) return;
+      const file = event.target.files && event.target.files[0];
       if (!file) return;
 
       const reader = new FileReader();
@@ -568,8 +598,15 @@
 
           const optimizedDataUrl = canvas.toDataURL("image/jpeg", 0.88);
           cardState.avatarSrc = optimizedDataUrl;
-          document.getElementById("display-avatar").src = optimizedDataUrl;
-          showToast("Foto de perfil atualizada!", "fa-camera");
+
+          const avatarEl = document.getElementById("display-avatar");
+          avatarEl.setAttribute("src", optimizedDataUrl);
+          avatarEl.src = optimizedDataUrl;
+
+          const urlInput = document.getElementById("input-avatar-url");
+          if (urlInput) urlInput.value = optimizedDataUrl;
+
+          showToast("Foto atualizada em tempo real!", "fa-camera");
         };
         img.src = e.target.result;
       };
@@ -616,7 +653,7 @@
     function exportStandaloneHTML() {
       try {
         const docClone = document.documentElement.cloneNode(true);
-        
+
         const clonedModal = docClone.querySelector("#edit-modal");
         if (clonedModal) {
           clonedModal.classList.add("hidden");
@@ -633,10 +670,14 @@
           clonedPhotoLabel.classList.remove("flex");
         }
 
+        const clonedAvatar = docClone.querySelector("#display-avatar");
+        if (clonedAvatar) clonedAvatar.setAttribute("src", cardState.avatarSrc);
+
         const syncInput = (id, val) => {
           const el = docClone.querySelector(`#${id}`);
           if (el) el.setAttribute("value", val);
         };
+        syncInput("input-avatar-url", cardState.avatarSrc);
         syncInput("input-name", cardState.name);
         syncInput("input-subtitle", cardState.subtitle);
         syncInput("input-phone", cardState.phone);
