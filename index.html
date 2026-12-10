@@ -113,7 +113,7 @@
   <!-- Main Digital Business Card -->
   <main id="business-card" class="relative z-10 w-full max-w-[420px] bg-[#16161a]/95 backdrop-blur-xl border border-white/[0.08] rounded-3xl p-6 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.75)] transition-all duration-300">
 
-    <!-- Top Controls: NFC Badge & Admin-Only Edit Gear -->
+    <!-- Top Controls: NFC Badge & Edit Gear -->
     <div class="flex items-center justify-between mb-4">
       <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-400">
         <i class="fa-solid fa-wifi rotate-90 text-[10px] accent-text"></i>
@@ -124,9 +124,9 @@
         id="toggle-edit-btn"
         type="button"
         onclick="toggleEditModal(true)"
-        title="Modo Edição"
+        title="Abrir Editor"
         aria-label="Abrir Modo Edição"
-        class="hidden w-9 h-9 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.06] text-zinc-400 hover:text-white items-center justify-center transition-all duration-200 focus:outline-none cursor-pointer">
+        class="w-9 h-9 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.06] text-zinc-400 hover:text-white flex items-center justify-center transition-all duration-200 focus:outline-none cursor-pointer">
         <i class="fa-solid fa-gear text-sm"></i>
       </button>
     </div>
@@ -141,12 +141,12 @@
           alt="Jimmy Borges"
           class="w-full h-full rounded-full object-cover border-[3px] accent-border accent-shadow transition-all duration-300"
         />
-        <!-- Quick Photo Upload Overlay (Admin-Only, Real-Time Preview) -->
+        <!-- Quick Photo Upload Overlay (Real-Time Preview) -->
         <label
           id="quick-photo-label"
           for="quick-photo-input"
           title="Trocar foto em tempo real"
-          class="hidden absolute inset-0 rounded-full bg-black/70 opacity-0 group-hover:opacity-100 flex-col items-center justify-center cursor-pointer transition-opacity duration-200">
+          class="absolute inset-0 rounded-full bg-black/70 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center cursor-pointer transition-opacity duration-200">
           <i class="fa-solid fa-camera text-white text-lg mb-1"></i>
           <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-200">Trocar Foto</span>
         </label>
@@ -163,4 +163,88 @@
 
       <!-- Bio -->
       <p id="display-bio" class="text-xs sm:text-[13px] text-zinc-400 leading-relaxed mb-6 px-1">
-        💡Ceo:@lightmotion99 | 🎙️Canal @jimmybfr | Eventos
+        💡Ceo:@lightmotion99 | 🎙️Canal @jimmybfr | Eventos &amp; Pista (DJ Jimmy) | Produção Audiovisual, Drones &amp; Mapping
+      </p>
+    </div>
+
+    <!-- Primary CTA: Save Contact (.vcf) -->
+    <button
+      type="button"
+      onclick="downloadVCard()"
+      class="btn-primary-dynamic w-full py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-[15px] flex items-center justify-center gap-2.5 mb-5 cursor-pointer shadow-lg">
+      <i class="fa-solid fa-address-book text-base"></i>
+      <span>Salvar na Agenda</span>
+    </button>
+
+    <!-- Action Links List -->
+    <div id="links-container" class="flex flex-col gap-3">
+      <!-- Link 1: WhatsApp -->
+      <a id="link-whatsapp" href="https://wa.me/5521969655031?text=Ol%C3%A1%20Jimmy%2C%20peguei%20seu%20contato%20pelo%20cart%C3%A3o%20digital!" target="_blank" rel="noopener noreferrer"
+         class="group flex items-center justify-between p-3.5 sm:px-4 bg-[#222228] hover:bg-[#2e2e36] border border-white/[0.07] rounded-2xl transition-all duration-200 hover:translate-x-1">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white/[0.04] flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-whatsapp text-lg accent-text"></i>
+          </div>
+          <span class="text-sm font-medium text-zinc-100 truncate">Orçamentos &amp; Agenda (WhatsApp • (21) 96965-5031)</span>
+        </div>
+        <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-zinc-300 transition-colors ml-2"></i>
+      </a>
+
+      <!-- Link 2: Canal de Música DJ Jimmy (@djjimmyable) -->
+      <a id="link-dj" href="https://www.youtube.com/@djjimmyable" target="_blank" rel="noopener noreferrer"
+         class="group flex items-center justify-between p-3.5 sm:px-4 bg-[#222228] hover:bg-[#2e2e36] border border-white/[0.07] rounded-2xl transition-all duration-200 hover:translate-x-1">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white/[0.04] flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-compact-disc text-base accent-text"></i>
+          </div>
+          <span class="text-sm font-medium text-zinc-100 truncate">DJ Jimmy • Canal de Música (@djjimmyable)</span>
+        </div>
+        <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-zinc-300 transition-colors ml-2"></i>
+      </a>
+
+      <!-- Link 3: SoundCloud -->
+      <a id="link-soundcloud" href="https://soundcloud.com/deejayjimmyoficial" target="_blank" rel="noopener noreferrer"
+         class="group flex items-center justify-between p-3.5 sm:px-4 bg-[#222228] hover:bg-[#2e2e36] border border-white/[0.07] rounded-2xl transition-all duration-200 hover:translate-x-1">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white/[0.04] flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-soundcloud text-lg accent-text"></i>
+          </div>
+          <span class="text-sm font-medium text-zinc-100 truncate">SoundCloud • Deejay Jimmy Oficial</span>
+        </div>
+        <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-zinc-300 transition-colors ml-2"></i>
+      </a>
+
+      <!-- Link 4: 💡Ceo:@lightmotion99 -->
+      <a id="link-audiovisual" href="https://instagram.com/lightmotion99" target="_blank" rel="noopener noreferrer"
+         class="group flex items-center justify-between p-3.5 sm:px-4 bg-[#222228] hover:bg-[#2e2e36] border border-white/[0.07] rounded-2xl transition-all duration-200 hover:translate-x-1">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white/[0.04] flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-video text-base accent-text"></i>
+          </div>
+          <span class="text-sm font-medium text-zinc-100 truncate">💡Ceo:@lightmotion99 • Audiovisual &amp; Drone</span>
+        </div>
+        <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-zinc-300 transition-colors ml-2"></i>
+      </a>
+
+      <!-- Link 5: 🎙️Canal @jimmybfr -->
+      <a id="link-youtube" href="https://youtube.com/@jimmybfr" target="_blank" rel="noopener noreferrer"
+         class="group flex items-center justify-between p-3.5 sm:px-4 bg-[#222228] hover:bg-[#2e2e36] border border-white/[0.07] rounded-2xl transition-all duration-200 hover:translate-x-1">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white/[0.04] flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-youtube text-base accent-text"></i>
+          </div>
+          <span class="text-sm font-medium text-zinc-100 truncate">🎙️Canal @jimmybfr • História &amp; Docs</span>
+        </div>
+        <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-zinc-300 transition-colors ml-2"></i>
+      </a>
+
+      <!-- Link 6: Email -->
+      <a id="link-email" href="mailto:contato@jimmyborges.com.br"
+         class="group flex items-center justify-between p-3.5 sm:px-4 bg-[#222228] hover:bg-[#2e2e36] border border-white/[0.07] rounded-2xl transition-all duration-200 hover:translate-x-1">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white/[0.04] flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-envelope text-base accent-text"></i>
+          </div>
+          <span class="text-sm font-medium text-zinc-100 truncate">Enviar E-mail</span>
+        </div>
+        <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-zinc-300
