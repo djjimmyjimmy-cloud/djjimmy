@@ -46,7 +46,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Custom Scrollbar for Edit Drawer */
     ::-webkit-scrollbar {
       width: 6px;
     }
@@ -93,7 +92,6 @@
       border-color: var(--accent-color);
     }
 
-    /* Subtle background ambient glow */
     .ambient-orb {
       background: radial-gradient(circle, var(--accent-glow) 0%, rgba(13, 13, 15, 0) 70%);
     }
@@ -104,7 +102,7 @@
   <!-- Ambient Top Glow -->
   <div class="ambient-orb fixed -top-32 left-1/2 -translate-x-1/2 w-[500px] h-[350px] pointer-events-none z-0 opacity-70"></div>
 
-  <!-- Toast Notification (Substitui alert()) -->
+  <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
     <div class="bg-[#222228] border border-white/15 text-zinc-100 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium backdrop-blur-md">
       <i id="toast-icon" class="fa-solid fa-circle-check accent-text text-base"></i>
@@ -115,7 +113,7 @@
   <!-- Main Digital Business Card -->
   <main id="business-card" class="relative z-10 w-full max-w-[420px] bg-[#16161a]/95 backdrop-blur-xl border border-white/[0.08] rounded-3xl p-6 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.75)] transition-all duration-300">
     
-    <!-- Top Controls: NFC Badge & Discreet Edit Gear -->
+    <!-- Top Controls: NFC Badge & Admin-Only Edit Gear -->
     <div class="flex items-center justify-between mb-4">
       <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-400">
         <i class="fa-solid fa-wifi rotate-90 text-[10px] accent-text"></i>
@@ -127,7 +125,7 @@
         onclick="toggleEditModal(true)"
         title="Modo Edição"
         aria-label="Abrir Modo Edição"
-        class="w-9 h-9 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.06] text-zinc-400 hover:text-white flex items-center justify-center transition-all duration-200 focus:outline-none">
+        class="hidden w-9 h-9 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.06] text-zinc-400 hover:text-white items-center justify-center transition-all duration-200 focus:outline-none">
         <i class="fa-solid fa-gear text-sm"></i>
       </button>
     </div>
@@ -142,11 +140,12 @@
           alt="Jimmy Borges" 
           class="w-full h-full rounded-full object-cover border-[3px] accent-border accent-shadow transition-all duration-300"
         />
-        <!-- Quick Photo Upload Overlay -->
+        <!-- Quick Photo Upload Overlay (Admin-Only) -->
         <label 
+          id="quick-photo-label"
           for="quick-photo-input" 
           title="Alterar foto de perfil"
-          class="absolute inset-0 rounded-full bg-black/60 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center cursor-pointer transition-opacity duration-200">
+          class="hidden absolute inset-0 rounded-full bg-black/60 opacity-0 group-hover:opacity-100 flex-col items-center justify-center cursor-pointer transition-opacity duration-200">
           <i class="fa-solid fa-camera text-white text-lg mb-1"></i>
           <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-200">Trocar Foto</span>
         </label>
@@ -400,7 +399,23 @@
   </div>
 
   <script>
-    // Estado centralizado do cartão
+    // Ativa controles de edição apenas quando a URL contém ?editar=1
+    (function enableAdminModeIfAuthorized() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("editar") === "1") {
+        const editBtn = document.getElementById("toggle-edit-btn");
+        const photoLabel = document.getElementById("quick-photo-label");
+        if (editBtn) {
+          editBtn.classList.remove("hidden");
+          editBtn.classList.add("flex");
+        }
+        if (photoLabel) {
+          photoLabel.classList.remove("hidden");
+          photoLabel.classList.add("flex");
+        }
+      }
+    })();
+
     const cardState = {
       name: "Jimmy Borges",
       subtitle: "DJ • Diretor de Fotografia • Roteirista",
@@ -417,7 +432,6 @@
       socialLi: "https://linkedin.com"
     };
 
-    // Sistema de notificação discreta (sem alert())
     let toastTimeout;
     function showToast(message, iconClass = "fa-circle-check") {
       const toast = document.getElementById("toast");
@@ -437,7 +451,6 @@
       }, 3200);
     }
 
-    // Abre ou fecha o modal de edição
     function toggleEditModal(show) {
       const modal = document.getElementById("edit-modal");
       if (show) {
@@ -449,7 +462,6 @@
       }
     }
 
-    // Converte HEX para RGBA para o brilho dinâmico
     function hexToRgba(hex, alpha) {
       const cleanHex = hex.replace("#", "");
       const r = parseInt(cleanHex.substring(0, 2), 16);
@@ -463,7 +475,6 @@
       updateLiveCard();
     }
 
-    // Atualiza o cartão em tempo real conforme o usuário edita
     function updateLiveCard() {
       cardState.name = document.getElementById("input-name").value || "Jimmy Borges";
       cardState.subtitle = document.getElementById("input-subtitle").value;
@@ -478,17 +489,14 @@
       cardState.socialIg = document.getElementById("input-social-ig").value;
       cardState.socialLi = document.getElementById("input-social-li").value;
 
-      // Atualiza DOM
       document.getElementById("display-name").textContent = cardState.name;
       document.getElementById("display-subtitle").textContent = cardState.subtitle;
       document.getElementById("display-bio").textContent = cardState.bio;
       document.getElementById("display-location").textContent = cardState.location;
 
-      // Atualiza cores CSS
       document.documentElement.style.setProperty("--accent-color", cardState.accent);
       document.documentElement.style.setProperty("--accent-glow", hexToRgba(cardState.accent, 0.28));
 
-      // Atualiza Links
       const cleanPhone = cardState.phone.replace(/\D/g, "");
       const waText = encodeURIComponent(`Olá ${cardState.name.split(" ")[0]}, peguei seu contato pelo cartão digital!`);
       document.getElementById("link-whatsapp").href = `https://wa.me/${cleanPhone}?text=${waText}`;
@@ -502,7 +510,6 @@
       document.getElementById("social-linkedin").href = cardState.socialLi;
     }
 
-    // Carrega e redimensiona a foto de perfil enviada pelo usuário
     function handlePhotoUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -511,7 +518,6 @@
       reader.onload = function(e) {
         const img = new Image();
         img.onload = function() {
-          // Redimensiona via canvas para manter o arquivo leve ao exportar HTML
           const canvas = document.createElement("canvas");
           const maxSize = 400;
           let width = img.width;
@@ -544,7 +550,6 @@
       reader.readAsDataURL(file);
     }
 
-    // Gera e baixa o arquivo .vcf (vCard) funcional
     function downloadVCard() {
       try {
         const nameParts = cardState.name.trim().split(" ");
@@ -582,20 +587,27 @@
       }
     }
 
-    // Exporta o arquivo index.html final pronto com as edições aplicadas
     function exportStandaloneHTML() {
       try {
-        // Clona o documento atual para gerar uma versão limpa e salva
         const docClone = document.documentElement.cloneNode(true);
         
-        // Garante que o modal de edição esteja fechado no arquivo exportado
+        // Garante que modal e botões admin fiquem ocultos no arquivo exportado
         const clonedModal = docClone.querySelector("#edit-modal");
         if (clonedModal) {
           clonedModal.classList.add("hidden");
           clonedModal.classList.remove("flex");
         }
+        const clonedEditBtn = docClone.querySelector("#toggle-edit-btn");
+        if (clonedEditBtn) {
+          clonedEditBtn.classList.add("hidden");
+          clonedEditBtn.classList.remove("flex");
+        }
+        const clonedPhotoLabel = docClone.querySelector("#quick-photo-label");
+        if (clonedPhotoLabel) {
+          clonedPhotoLabel.classList.add("hidden");
+          clonedPhotoLabel.classList.remove("flex");
+        }
 
-        // Atualiza os valores padrão dos inputs no clone
         const syncInput = (id, val) => {
           const el = docClone.querySelector(`#${id}`);
           if (el) el.setAttribute("value", val);
