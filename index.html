@@ -11,8 +11,8 @@
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <!-- Google Fonts: Inter -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Google Fonts: Inter & Outfit -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -21,12 +21,7 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            matte: '#0d0d0f',
-            card: '#16161a',
-            surface: '#222228',
-            surfaceHover: '#2e2e36',
+            display: ['Outfit', 'sans-serif'],
           }
         }
       }
@@ -35,216 +30,322 @@
 
   <style>
     :root {
-      --accent-color: #f59e0b;
+      --accent: #f59e0b;
+      --accent-light: #fbbf24;
       --accent-glow: rgba(245, 158, 11, 0.28);
     }
 
     body {
-      background-color: #0d0d0f;
+      background-color: #09090b;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.08) 0%, transparent 45%);
       color: #f4f4f5;
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #16161a;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #3f3f46;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #52525b;
+    .glass-card {
+      background: linear-gradient(165deg, rgba(24, 24, 29, 0.94) 0%, rgba(15, 15, 19, 0.98) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    .accent-text {
-      color: var(--accent-color);
+    .avatar-ring {
+      box-shadow: 0 0 0 3px var(--accent), 0 0 28px var(--accent-glow);
     }
-    .accent-bg {
-      background-color: var(--accent-color);
-    }
-    .accent-border {
-      border-color: var(--accent-color);
-    }
-    .accent-shadow {
-      box-shadow: 0 0 24px var(--accent-glow);
-    }
-    .btn-primary-dynamic {
-      background-color: var(--accent-color);
+
+    .btn-cta {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
       color: #09090b;
-      transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.3);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-    .btn-primary-dynamic:hover {
+
+    .btn-cta:hover {
       filter: brightness(1.08);
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px var(--accent-glow);
+      box-shadow: 0 14px 30px rgba(245, 158, 11, 0.42);
     }
-    .btn-primary-dynamic:active {
+
+    .btn-cta:active {
       transform: translateY(0);
     }
 
-    .social-btn-dynamic:hover {
-      background-color: var(--accent-color);
-      color: #09090b;
-      border-color: var(--accent-color);
+    .link-item {
+      background: rgba(32, 32, 39, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .ambient-orb {
-      background: radial-gradient(circle, var(--accent-glow) 0%, rgba(13, 13, 15, 0) 70%);
+    .link-item:hover {
+      background: rgba(44, 44, 54, 0.95);
+      border-color: rgba(245, 158, 11, 0.45);
+      transform: translateX(4px);
+    }
+
+    .social-pill {
+      background: rgba(32, 32, 39, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .social-pill:hover {
+      background: var(--accent);
+      color: #09090b;
+      border-color: var(--accent);
+      transform: translateY(-2px);
     }
   </style>
 </head>
-<body class="min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-x-hidden selection:bg-amber-500 selection:text-black">
-
-  <!-- Ambient Top Glow -->
-  <div class="ambient-orb fixed -top-32 left-1/2 -translate-x-1/2 w-[500px] h-[350px] pointer-events-none z-0 opacity-70"></div>
+<body class="min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-6 selection:bg-amber-500 selection:text-black">
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-    <div class="bg-[#222228] border border-white/15 text-zinc-100 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium backdrop-blur-md">
-      <i id="toast-icon" class="fa-solid fa-circle-check accent-text text-base"></i>
-      <span id="toast-message">Ação concluída!</span>
+    <div class="bg-[#1e1e24] border border-amber-500/30 text-zinc-100 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium backdrop-blur-md">
+      <i class="fa-solid fa-circle-check text-amber-400 text-base"></i>
+      <span id="toast-message">Contato salvo!</span>
     </div>
   </div>
 
   <!-- Main Digital Business Card -->
-  <main id="business-card" class="relative z-10 w-full max-w-[420px] bg-[#16161a]/95 backdrop-blur-xl border border-white/[0.08] rounded-3xl p-6 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.75)] transition-all duration-300">
+  <main class="glass-card w-full max-w-[430px] rounded-[32px] p-6 sm:p-8 relative overflow-hidden">
 
-    <!-- Top Controls: NFC Badge & Edit Gear -->
-    <div class="flex items-center justify-between mb-4">
-      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-400">
-        <i class="fa-solid fa-wifi rotate-90 text-[10px] accent-text"></i>
-        <span>NFC Card</span>
+    <!-- Top Status Header -->
+    <div class="flex items-center justify-between mb-5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.07] text-[11px] font-medium text-zinc-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+        <span>Cartão Digital NFC</span>
       </div>
 
-      <button
-        id="toggle-edit-btn"
-        type="button"
-        onclick="toggleEditModal(true)"
-        title="Abrir Editor"
-        aria-label="Abrir Modo Edição"
-        class="w-9 h-9 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.06] text-zinc-400 hover:text-white flex items-center justify-center transition-all duration-200 focus:outline-none cursor-pointer">
-        <i class="fa-solid fa-gear text-sm"></i>
-      </button>
+      <span class="text-[11px] font-semibold uppercase tracking-widest text-amber-400/90">
+        Rio de Janeiro
+      </span>
     </div>
 
-    <!-- Profile Avatar Section -->
+    <!-- Profile Header -->
     <div class="flex flex-col items-center text-center">
-      <div id="avatar-wrapper" class="relative group w-28 h-28 sm:w-32 sm:h-32 mb-4">
+      <div class="w-28 h-28 sm:w-32 sm:h-32 mb-4 rounded-full overflow-hidden avatar-ring bg-zinc-900">
         <img
-          id="display-avatar"
-          src="https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=400&q=80"
-          onerror="this.src='https://placehold.co/300x300/16161a/f59e0b?text=JB'"
+          src="perfil.jpg"
+          onerror="this.onerror=null; this.src='https://placehold.co/400x400/18181b/f59e0b?text=JB';"
           alt="Jimmy Borges"
-          class="w-full h-full rounded-full object-cover border-[3px] accent-border accent-shadow transition-all duration-300"
+          class="w-full h-full object-cover object-center"
         />
-        <!-- Quick Photo Upload Overlay (Real-Time Preview) -->
-        <label
-          id="quick-photo-label"
-          for="quick-photo-input"
-          title="Trocar foto em tempo real"
-          class="absolute inset-0 rounded-full bg-black/70 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center cursor-pointer transition-opacity duration-200">
-          <i class="fa-solid fa-camera text-white text-lg mb-1"></i>
-          <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-200">Trocar Foto</span>
-        </label>
-        <input id="quick-photo-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
       </div>
 
-      <!-- Name & Role String Right After Name -->
-      <h1 id="display-name" class="text-2xl font-bold tracking-tight text-zinc-100 mb-1.5">
+      <h1 class="font-display text-2xl sm:text-[26px] font-extrabold tracking-tight text-white mb-2">
         Jimmy Borges
       </h1>
-      <p id="display-subtitle" class="text-xs sm:text-[13px] font-semibold accent-text mb-3 leading-relaxed">
+
+      <p class="text-xs sm:text-[13px] font-semibold text-amber-400 leading-relaxed mb-3.5 px-1">
         DJ | Diretor d Fotografia | Produtor de Documentário | 4/8Jornalismo | 📝 Roteiro | Drones &amp; Mapping
       </p>
 
-      <!-- Bio -->
-      <p id="display-bio" class="text-xs sm:text-[13px] text-zinc-400 leading-relaxed mb-6 px-1">
-        💡Ceo:@lightmotion99 | 🎙️Canal @jimmybfr | Eventos &amp; Pista (DJ Jimmy) | Produção Audiovisual, Drones &amp; Mapping
-      </p>
+      <!-- Highlights Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-6">
+        <a href="https://www.instagram.com/lightmotion99" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] hover:bg-amber-500/15 border border-white/10 hover:border-amber-500/40 text-xs font-medium text-zinc-200 transition-colors">
+          <span>💡Ceo:@lightmotion99</span>
+        </a>
+        <a href="https://www.youtube.com/@JIimmyBFR" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] hover:bg-amber-500/15 border border-white/10 hover:border-amber-500/40 text-xs font-medium text-zinc-200 transition-colors">
+          <span>🎙️Canal @jimmybfr</span>
+        </a>
+      </div>
     </div>
 
     <!-- Primary CTA: Save Contact (.vcf) -->
     <button
       type="button"
       onclick="downloadVCard()"
-      class="btn-primary-dynamic w-full py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-[15px] flex items-center justify-center gap-2.5 mb-5 cursor-pointer shadow-lg">
+      class="btn-cta w-full py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-[15px] flex items-center justify-center gap-2.5 mb-5 cursor-pointer">
       <i class="fa-solid fa-address-book text-base"></i>
-      <span>Salvar na Agenda</span>
+      <span>Salvar Contato na Agenda</span>
     </button>
 
-    <!-- Action Links List -->
-    <div id="links-container" class="flex flex-col gap-3">
-      <!-- Link 1: WhatsApp -->
-      <a id="link-whatsapp" href="https://wa.me/5521969655031?text=Ol%C3%A1%20Jimmy%2C%20peguei%20seu%20contato%20pelo%20cart%C3%A3o%20digital!" target="_blank" rel="noopener noreferrer"
-         class="group flex items-center justify-between p-3.5 sm:px-4 bg-[#222228] hover:bg-[#2e2e36] border border-white/[0.07] rounded-2xl transition-all duration-200 hover:translate-x-1">
+    <!-- Action Links -->
+    <div class="flex flex-col gap-3">
+
+      <!-- 1. WhatsApp -->
+      <a href="https://wa.me/5521969655031?text=Ol%C3%A1%20Jimmy%2C%20peguei%20seu%20contato%20pelo%20cart%C3%A3o%20digital!" target="_blank" rel="noopener noreferrer"
+         class="link-item group flex items-center justify-between p-3.5 sm:px-4 rounded-2xl">
         <div class="flex items-center gap-3.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-white/[0.04] flex items-center justify-center shrink-0">
-            <i class="fa-brands fa-whatsapp text-lg accent-text"></i>
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-whatsapp text-lg text-amber-400"></i>
           </div>
-          <span class="text-sm font-medium text-zinc-100 truncate">Orçamentos &amp; Agenda (WhatsApp • (21) 96965-5031)</span>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-zinc-100 truncate">WhatsApp • Orçamentos &amp; Agenda</p>
+            <p class="text-[11px] text-zinc-400 truncate">(21) 96965-5031</p>
+          </div>
         </div>
-        <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-zinc-300 transition-colors ml-2"></i>
+        <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-amber-400 transition-colors ml-2"></i>
       </a>
 
-      <!-- Link 2: Canal de Música DJ Jimmy (@djjimmyable) -->
-      <a id="link-dj" href="https://www.youtube.com/@djjimmyable" target="_blank" rel="noopener noreferrer"
-         class="group flex items-center justify-between p-3.5 sm:px-4 bg-[#222228] hover:bg-[#2e2e36] border border-white/[0.07] rounded-2xl transition-all duration-200 hover:translate-x-1">
+      <!-- 2. YouTube Música (@djjimmyable) -->
+      <a href="https://www.youtube.com/@djjimmyable" target="_blank" rel="noopener noreferrer"
+         class="link-item group flex items-center justify-between p-3.5 sm:px-4 rounded-2xl">
         <div class="flex items-center gap-3.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-white/[0.04] flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-compact-disc text-base accent-text"></i>
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-compact-disc text-base text-amber-400"></i>
           </div>
-          <span class="text-sm font-medium text-zinc-100 truncate">DJ Jimmy • Canal de Música (@djjimmyable)</span>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-zinc-100 truncate">DJ Jimmy • Canal de Música</p>
+            <p class="text-[11px] text-zinc-400 truncate">youtube.com/@djjimmyable</p>
+          </div>
         </div>
-        <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-zinc-300 transition-colors ml-2"></i>
+        <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-amber-400 transition-colors ml-2"></i>
       </a>
 
-      <!-- Link 3: SoundCloud -->
-      <a id="link-soundcloud" href="https://soundcloud.com/deejayjimmyoficial" target="_blank" rel="noopener noreferrer"
-         class="group flex items-center justify-between p-3.5 sm:px-4 bg-[#222228] hover:bg-[#2e2e36] border border-white/[0.07] rounded-2xl transition-all duration-200 hover:translate-x-1">
+      <!-- 3. SoundCloud -->
+      <a href="https://soundcloud.com/deejayjimmyoficial" target="_blank" rel="noopener noreferrer"
+         class="link-item group flex items-center justify-between p-3.5 sm:px-4 rounded-2xl">
         <div class="flex items-center gap-3.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-white/[0.04] flex items-center justify-center shrink-0">
-            <i class="fa-brands fa-soundcloud text-lg accent-text"></i>
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-soundcloud text-lg text-amber-400"></i>
           </div>
-          <span class="text-sm font-medium text-zinc-100 truncate">SoundCloud • Deejay Jimmy Oficial</span>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-zinc-100 truncate">SoundCloud • Sets &amp; Mixagens</p>
+            <p class="text-[11px] text-zinc-400 truncate">soundcloud.com/deejayjimmyoficial</p>
+          </div>
         </div>
-        <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-zinc-300 transition-colors ml-2"></i>
+        <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-amber-400 transition-colors ml-2"></i>
       </a>
 
-      <!-- Link 4: 💡Ceo:@lightmotion99 -->
-      <a id="link-audiovisual" href="https://instagram.com/lightmotion99" target="_blank" rel="noopener noreferrer"
-         class="group flex items-center justify-between p-3.5 sm:px-4 bg-[#222228] hover:bg-[#2e2e36] border border-white/[0.07] rounded-2xl transition-all duration-200 hover:translate-x-1">
+      <!-- 4. Instagram DJ Jimmy -->
+      <a href="https://www.instagram.com/djjimmyoficial?cnvx=dG95NnFsb3B1Z3Nr" target="_blank" rel="noopener noreferrer"
+         class="link-item group flex items-center justify-between p-3.5 sm:px-4 rounded-2xl">
         <div class="flex items-center gap-3.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-white/[0.04] flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-video text-base accent-text"></i>
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-instagram text-lg text-amber-400"></i>
           </div>
-          <span class="text-sm font-medium text-zinc-100 truncate">💡Ceo:@lightmotion99 • Audiovisual &amp; Drone</span>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-zinc-100 truncate">Instagram • @djjimmyoficial</p>
+            <p class="text-[11px] text-zinc-400 truncate">Eventos, Pista &amp; Bastidores</p>
+          </div>
         </div>
-        <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-zinc-300 transition-colors ml-2"></i>
+        <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-amber-400 transition-colors ml-2"></i>
       </a>
 
-      <!-- Link 5: 🎙️Canal @jimmybfr -->
-      <a id="link-youtube" href="https://youtube.com/@jimmybfr" target="_blank" rel="noopener noreferrer"
-         class="group flex items-center justify-between p-3.5 sm:px-4 bg-[#222228] hover:bg-[#2e2e36] border border-white/[0.07] rounded-2xl transition-all duration-200 hover:translate-x-1">
+      <!-- 5. CEO @lightmotion99 -->
+      <a href="https://www.instagram.com/lightmotion99" target="_blank" rel="noopener noreferrer"
+         class="link-item group flex items-center justify-between p-3.5 sm:px-4 rounded-2xl">
         <div class="flex items-center gap-3.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-white/[0.04] flex items-center justify-center shrink-0">
-            <i class="fa-brands fa-youtube text-base accent-text"></i>
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-video text-base text-amber-400"></i>
           </div>
-          <span class="text-sm font-medium text-zinc-100 truncate">🎙️Canal @jimmybfr • História &amp; Docs</span>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-zinc-100 truncate">💡Ceo:@lightmotion99</p>
+            <p class="text-[11px] text-zinc-400 truncate">Audiovisual, Drones &amp; Mapping</p>
+          </div>
         </div>
-        <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-zinc-300 transition-colors ml-2"></i>
+        <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-amber-400 transition-colors ml-2"></i>
       </a>
 
-      <!-- Link 6: Email -->
-      <a id="link-email" href="mailto:contato@jimmyborges.com.br"
-         class="group flex items-center justify-between p-3.5 sm:px-4 bg-[#222228] hover:bg-[#2e2e36] border border-white/[0.07] rounded-2xl transition-all duration-200 hover:translate-x-1">
+      <!-- 6. Canal @JIimmyBFR -->
+      <a href="https://www.youtube.com/@JIimmyBFR" target="_blank" rel="noopener noreferrer"
+         class="link-item group flex items-center justify-between p-3.5 sm:px-4 rounded-2xl">
         <div class="flex items-center gap-3.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-white/[0.04] flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-envelope text-base accent-text"></i>
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-youtube text-base text-amber-400"></i>
           </div>
-          <span class="text-sm font-medium text-zinc-100 truncate">Enviar E-mail</span>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-zinc-100 truncate">🎙️Canal @jimmybfr</p>
+            <p class="text-[11px] text-zinc-400 truncate">Documentários, Jornalismo &amp; Roteiro</p>
+          </div>
         </div>
-        <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-zinc-300
+        <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-amber-400 transition-colors ml-2"></i>
+      </a>
+
+      <!-- 7. E-mail -->
+      <a href="mailto:contatojimmydj@gmail.com"
+         class="link-item group flex items-center justify-between p-3.5 sm:px-4 rounded-2xl">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-envelope text-base text-amber-400"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-zinc-100 truncate">Enviar E-mail</p>
+            <p class="text-[11px] text-zinc-400 truncate">contatojimmydj@gmail.com</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-amber-400 transition-colors ml-2"></i>
+      </a>
+
+    </div>
+
+    <!-- Footer Social Icons -->
+    <div class="flex items-center justify-center gap-3.5 mt-7 pt-6 border-t border-white/[0.08]">
+      <a href="https://www.instagram.com/djjimmyoficial?cnvx=dG95NnFsb3B1Z3Nr" target="_blank" rel="noopener noreferrer" aria-label="Instagram DJ Jimmy"
+         class="social-pill w-11 h-11 rounded-full text-zinc-200 flex items-center justify-center text-lg">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://www.youtube.com/@djjimmyable" target="_blank" rel="noopener noreferrer" aria-label="YouTube Música"
+         class="social-pill w-11 h-11 rounded-full text-zinc-200 flex items-center justify-center text-lg">
+        <i class="fa-brands fa-youtube"></i>
+      </a>
+      <a href="https://soundcloud.com/deejayjimmyoficial" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud"
+         class="social-pill w-11 h-11 rounded-full text-zinc-200 flex items-center justify-center text-lg">
+        <i class="fa-brands fa-soundcloud"></i>
+      </a>
+      <a href="https://wa.me/5521969655031" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+         class="social-pill w-11 h-11 rounded-full text-zinc-200 flex items-center justify-center text-lg">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+    </div>
+
+    <p class="text-center text-[11px] text-zinc-500 mt-4 font-medium tracking-wide">
+      Rio de Janeiro • RJ
+    </p>
+  </main>
+
+  <script>
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const msgEl = document.getElementById("toast-message");
+      msgEl.textContent = message;
+
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-4");
+      }, 3200);
+    }
+
+    function downloadVCard() {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Borges;Jimmy;;;",
+        "FN:Jimmy Borges",
+        "ORG:lightmotion99",
+        "TITLE:DJ | Diretor de Fotografia | Produtor de Documentário | Jornalismo | Roteiro | Drones & Mapping",
+        "TEL;TYPE=CELL,VOICE:+5521969655031",
+        "EMAIL;TYPE=PREF,INTERNET:contatojimmydj@gmail.com",
+        "URL:https://www.youtube.com/@djjimmyable",
+        "ADR;TYPE=WORK:;;Rio de Janeiro;RJ;;Brasil",
+        "NOTE:CEO @lightmotion99 | Canal @JIimmyBFR | SoundCloud: soundcloud.com/deejayjimmyoficial",
+        "END:VCARD"
+      ].join("\r\n");
+
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Jimmy_Borges.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast("Contato (.vcf) baixado para sua agenda!");
+    }
+  </script>
+</body>
+</html>
